@@ -12,6 +12,13 @@
 </ItemGroup>
 ```
 
+Успешные сборки `main` также публикуют предварительные версии в
+[GitHub Packages](https://github.com/GatheredSatyr53?tab=packages&repo_name=DuckiDuckiCastingLib).
+Для установки через фид добавьте источник
+`https://nuget.pkg.github.com/gatheredsatyr53/index.json`.
+При запросе учётных данных используйте имя пользователя GitHub и classic PAT с
+`read:packages`. В NuGet включите отображение предварительных версий.
+
 Если вы подключаете генераторы из исходников, используйте ссылку на проект анализатора.
 
 ```xml
