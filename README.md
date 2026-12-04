@@ -7,8 +7,10 @@
 Для работы генераторов нужен Roslyn 4.14 или новее. Подойдёт, например, .NET SDK 10. Добавьте пакет в проект, где компилируются объявления с атрибутами генераторов.
 
 ```sh
-dotnet add package DuckiDuckiCastingLib
+dotnet add package DuckiDuckiCastingLib --source https://api.nuget.org/v3/index.json
 ```
+
+В Visual Studio выберите источник **nuget.org** в **Manage NuGet Packages** и найдите пакет по имени. Для предварительных версий включите **Include prerelease** или добавьте `--prerelease` к команде CLI.
 
 Пакет подключается как анализатор и работает во время компиляции. Оба генератора предоставляют атрибуты в пространстве имён `DuckiDuckiCastingLib.Annotations`.
 
