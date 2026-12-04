@@ -23,7 +23,7 @@
 
   <ItemGroup>
     <InternalsVisibleTo Include="DuckiDuckiCastingLib.Tests" />
-    <None Include="../DuckiDuckiSampleProject/Poco/README.md" Pack="true" PackagePath="/" />
+    <None Include="../README.md" Pack="true" PackagePath="/" />
   </ItemGroup>
 
   <Target Name="IncludeAnalyzerInPackage">
