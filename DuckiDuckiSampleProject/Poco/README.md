@@ -2,24 +2,30 @@
 
 За генерацию POCO отвечает `PocoGenerator`. Roslyn загружает его и `DuckCastGenerator` из одной сборки анализатора `DuckiDuckiCastingLib`.
 
-## Подключение
+## Установка в Visual Studio
 
-Скачайте архив `DuckiDuckiCastingLib-nuget` из GitHub Actions, распакуйте его и добавьте папку с `.nupkg` как локальный источник NuGet. Подключите пакет `DuckiDuckiCastingLib` с версией из имени файла. Для пакета нужен компилятор Roslyn 4.14 или новее, например из .NET SDK 10.
+Скачайте артефакт `DuckiDuckiCastingLib-nuget` из успешной сборки ветки
+`main` и распакуйте ZIP в папку, доступную вашему пользователю, например
+`%USERPROFILE%\NuGetPackages`. [Сборки GitHub Actions](https://github.com/GatheredSatyr53/DuckiDuckiCastingLib/actions/workflows/build.yml?query=branch%3Amain)
 
-```xml
-<ItemGroup>
-  <PackageReference Include="DuckiDuckiCastingLib" Version="0.1.0-ci.RUN_ID.RUN_ATTEMPT" PrivateAssets="all" />
-</ItemGroup>
-```
+1. В Visual Studio откройте **Tools → Options → NuGet Package Manager → Package Sources** и добавьте папку с файлом `.nupkg`.
+2. В проекте откройте **Manage NuGet Packages**, выберите этот источник и найдите `DuckiDuckiCastingLib`.
+3. Если версия содержит `-ci.`, включите **Include prerelease** и установите нужную версию.
 
-Успешные сборки `main` также публикуют предварительные версии в
-[GitHub Packages](https://github.com/GatheredSatyr53?tab=packages&repo_name=DuckiDuckiCastingLib).
-Для установки через фид добавьте источник
-`https://nuget.pkg.github.com/gatheredsatyr53/index.json`.
-При запросе учётных данных используйте имя пользователя GitHub и classic PAT с
-`read:packages`. В NuGet включите отображение предварительных версий.
+Восстановление из локальной папки работает без прав администратора и токена.
+Если Visual Studio продолжает запрашивать данные для `nuget.pkg.github.com`,
+выберите локальный источник и отключите источник GitHub Packages, если он
+больше не нужен. Для скачивания артефакта GitHub Actions может потребоваться
+вход в GitHub.
 
-Если вы подключаете генераторы из исходников, используйте ссылку на проект анализатора.
+Пакет на NuGet.org пока не опубликован. Для сборки проекта с генераторами нужен
+Roslyn 4.14 или новее, например из .NET SDK 10. Целевая платформа приложения
+задаётся отдельно.
+
+### Подключение из исходников
+
+В проекте-потребителе добавьте ссылку на проект анализатора и укажите путь к
+его `.csproj` относительно вашего проекта.
 
 ```xml
 <ItemGroup>
