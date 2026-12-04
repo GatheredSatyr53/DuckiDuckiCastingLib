@@ -2,24 +2,27 @@
 
 За генерацию POCO отвечает `PocoGenerator`. Roslyn загружает его и `DuckCastGenerator` из одной сборки анализатора `DuckiDuckiCastingLib`.
 
-## Подключение
+## Установка с NuGet.org
 
-Скачайте архив `DuckiDuckiCastingLib-nuget` из GitHub Actions, распакуйте его и добавьте папку с `.nupkg` как локальный источник NuGet. Подключите пакет `DuckiDuckiCastingLib` с версией из имени файла. Для пакета нужен компилятор Roslyn 4.14 или новее, например из .NET SDK 10.
+В Visual Studio откройте **Manage NuGet Packages** для проекта, выберите источник
+**nuget.org**, найдите `DuckiDuckiCastingLib` и нажмите **Install**. Для версии
+с суффиксом `-ci.` включите **Include prerelease**.
 
-```xml
-<ItemGroup>
-  <PackageReference Include="DuckiDuckiCastingLib" Version="0.1.0-ci.RUN_ID.RUN_ATTEMPT" PrivateAssets="all" />
-</ItemGroup>
+Из каталога проекта можно установить пакет через .NET CLI:
+
+```sh
+dotnet add package DuckiDuckiCastingLib --source https://api.nuget.org/v3/index.json
 ```
 
-Успешные сборки `main` также публикуют предварительные версии в
-[GitHub Packages](https://github.com/GatheredSatyr53?tab=packages&repo_name=DuckiDuckiCastingLib).
-Для установки через фид добавьте источник
-`https://nuget.pkg.github.com/gatheredsatyr53/index.json`.
-При запросе учётных данных используйте имя пользователя GitHub и classic PAT с
-`read:packages`. В NuGet включите отображение предварительных версий.
+Для предварительной версии добавьте `--prerelease` или укажите нужную версию
+через `--version`. Установка через NuGet.org не требует логина или токена.
+Для сборки проекта с генераторами нужен Roslyn 4.14 или новее, например из
+.NET SDK 10.
 
-Если вы подключаете генераторы из исходников, используйте ссылку на проект анализатора.
+### Подключение из исходников
+
+В проекте-потребителе добавьте ссылку на проект анализатора и укажите путь к
+его `.csproj` относительно вашего проекта.
 
 ```xml
 <ItemGroup>
