@@ -6,6 +6,7 @@
 	<EnforceExtendedAnalyzerRules>true</EnforceExtendedAnalyzerRules>
 	<LangVersion>11</LangVersion>
     <PackageId>DuckiDuckiCastingLib</PackageId>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <VersionPrefix>0.1.0</VersionPrefix>
     <Description>Roslyn source generators for duck typing and POCO families.</Description>
     <RepositoryUrl>https://github.com/GatheredSatyr53/DuckiDuckiCastingLib</RepositoryUrl>
@@ -23,6 +24,7 @@
 
   <ItemGroup>
     <InternalsVisibleTo Include="DuckiDuckiCastingLib.Tests" />
+    <None Include="../LICENSE" Pack="true" PackagePath="/" />
     <None Include="../DuckiDuckiSampleProject/Poco/README.md" Pack="true" PackagePath="/" />
   </ItemGroup>
 
